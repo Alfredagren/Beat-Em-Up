@@ -1,23 +1,21 @@
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class BatSwing : MonoBehaviour
 {
+    public Health healthScript;
     Animator animator;
 
     void Start()
     {
         // Gives the object access to the animator
         animator = GetComponent<Animator>();
+        healthScript = transform.root.gameObject.GetComponent<Health>();
     }
-
-    void Update()
+    
+    public void SwingBat()
     {
-        // Activates the Bat_WindUp and Bat_Swing activation upon pressing spacebar
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            Debug.Log("Lucille Give Me Strength!");
-            animator.SetTrigger("Swing");
-        }
+        animator.SetTrigger("Swing");
     }
 }

@@ -9,12 +9,24 @@ public class PlayerMove2D : MonoBehaviour
     private bool canMove = true;
     private float freezeTimer = 0f;
     private bool isFrozen = false;
+    public Health healthScript;
+    public BatSwing batSwing;
+
+    void Start()
+    {
+        healthScript = GetComponent<Health>();
+    }
 
     void Update()
     {
+        if (healthScript.hitStun > 0)
+        {
+            return;
+        }
         // Stops movement when attacking
         if (Keyboard.current.spaceKey.wasPressedThisFrame && canMove && !isFrozen)
         {
+            batSwing.SwingBat();
             Debug.Log("STOP");
             rbody.linearVelocity = Vector2.zero;
             canMove = false;
@@ -83,7 +95,7 @@ public class PlayerMove2D : MonoBehaviour
         }
     }
 
-    private void Move(Vector2 direction, float speed)
+    public void Move(Vector2 direction, float speed)
     {
         // Adds speed to the calculated direction
         Vector2 velocity = direction * speed;
